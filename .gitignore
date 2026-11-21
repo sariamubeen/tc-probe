@@ -1,0 +1,21 @@
+# dependencies and downloaded tools
+node_modules/
+dist/
+.venv/
+tools/
+work/
+# the artifact's query pack is fetched by `tcprobe.py setup --artifact`, not vendored
+codeql/artifact-queries/
+# caches
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+*.pyc
+# run-time state; the result records themselves are kept
+results/*.log
+results/heartbeat_*.json
+results/codeql_attempts*.json
+results/deadline*
+results/smoke/
+results/pilot/
+results/dashboard.html

@@ -1,0 +1,86 @@
+{
+ "passed": true,
+ "tolerance": 0.15,
+ "detail": [
+  {
+   "repo": "penge/my-notes",
+   "within": true,
+   "par_total": [
+    670,
+    662
+   ],
+   "par_ann": [
+    460,
+    445
+   ],
+   "tc_ann": [
+    24,
+    24
+   ]
+  },
+  {
+   "repo": "morellodev/react-awesome-reveal",
+   "within": false,
+   "par_total": [
+    48,
+    57
+   ],
+   "par_ann": [
+    24,
+    25
+   ],
+   "tc_ann": [
+    0,
+    0
+   ]
+  },
+  {
+   "repo": "michalkvasnicak/aws-lambda-graphql",
+   "within": true,
+   "par_total": [
+    344,
+    344
+   ],
+   "par_ann": [
+    244,
+    244
+   ],
+   "tc_ann": [
+    1,
+    1
+   ]
+  },
+  {
+   "repo": "krispo/ng2-nvd3",
+   "within": true,
+   "par_total": [
+    57,
+    57
+   ],
+   "par_ann": [
+    12,
+    12
+   ],
+   "tc_ann": [
+    0,
+    0
+   ]
+  },
+  {
+   "repo": "mckaywrigley/paul-graham-gpt",
+   "within": true,
+   "par_total": [
+    40,
+    40
+   ],
+   "par_ann": [
+    11,
+    11
+   ],
+   "tc_ann": [
+    0,
+    0
+   ]
+  }
+ ]
+}
