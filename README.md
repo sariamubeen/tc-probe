@@ -15,7 +15,7 @@ Security Seminar, WiSe 2026/27). It starts from Troppmann, Fass and Staicu, "Typ
 `python tcprobe.py report` writes `results/summary.md`. `python tcprobe.py dashboard` writes a self-contained `results/dashboard.html`
 (no network requests, light and dark mode, a table view under every chart).
 
-## What A and B found
+## What the probe found
 
 - Annotations alone stop nothing. `tsc --strict` and `mypy --strict` pass the `["admin"]` payload in every version tested
   (TypeScript 3.0 to 7.0, mypy 0.800 to 2.4.1). Typing `JSON.parse` as `unknown` (ts-reset, from TypeScript 3.2),
@@ -28,7 +28,13 @@ Security Seminar, WiSe 2026/27). It starts from Troppmann, Fass and Staicu, "Typ
 - Python: pydantic `validate_call` (from 1.5.1), beartype, typeguard and FastAPI (from 0.9.1; older releases no longer
   install) reject the payloads at runtime.
 
-C is still running; its numbers are in `results/summary.md` and the dashboard.
+- CodeQL, 3,555 of the artifact's 9,935 TypeScript repos (a 36% random sample): counting schema validator calls and
+  validated NestJS entry points as checks moves the paper's rates by at most 0.03 points. Annotated parameters go from
+  1.88% to 1.91%, annotated primitive parameters from 0.58% to 0.59%. Only 289 repos call a listed validator at all.
+- 922 primitive-annotated NestJS `@Body/@Query/@Param` parameters in 50 repos have no type check in the handler, and
+  19 of those repos install no `ValidationPipe`: the Listing 4 pattern is common.
+- The unchanged artifact query on dated checkouts gives the artifact's exact `par_total` for 1,956 repos and is within
+  15% for 2,919. Full tables are in `results/summary.md`; `python tcprobe.py dashboard` draws them.
 
 ## Quick start
 
@@ -77,7 +83,7 @@ How cells are classified and what each query counts is in [docs/method.md](docs/
 |---|---|---|
 | A | run in full (Node 22.23.5, Python 3.12) | run in full (Node 26.8.1, Python 3.12); all 31 outcomes identical to Linux |
 | B | run in full | not tested |
-| C | run in full | run in full; same values as Linux on every repo both analysed (see docs/method.md) |
+| C | run in full | run in full; 280 of 284 repos analysed on both give identical values (see docs/method.md) |
 | report, dashboard, tests | yes | yes |
 
 ## Pinned versions (A)

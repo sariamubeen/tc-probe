@@ -11,7 +11,7 @@ Measured on the first runs. A repo takes about a minute per worker, median, incl
 | Host | Settings | Throughput | Memory |
 |---|---|---|---|
 | 4 vCPU, 8 GB Linux server | 1 worker, 3 threads, `--ram 2000` | about 45 repos/h | capped at 3.5 GB by the systemd scope |
-| 16-core laptop, 32 GB, Windows 11 | 4 workers, 4 threads, `--ram 3000` | about 110 repos/h | 3.7 GB peak for all CodeQL processes in a 3-worker pilot |
+| 16-core laptop, 32 GB, Windows 11 | 4 workers, 4 threads, `--ram 3000` | 110 to 200 repos/h | 3.7 GB peak for all CodeQL processes in a 3-worker pilot |
 
 Clones and databases are deleted after each repo, so disk use stays at a few GB. The CodeQL
 bundle takes 2 GB. The runner stops claiming repos when free disk drops below `--min-free-gb` (default 10), and on Windows also when

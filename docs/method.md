@@ -80,9 +80,18 @@ timeout of 900 s instead of 120 s, and a blobless clone with a dated checkout in
 first Windows pilot found two differences: on Linux the JavaScript extractor skips every dot-directory except `.github`,
 while on Windows it decides by the hidden attribute and extracted `.yarn/releases/*.cjs` and `.circleci/*.yml`. The
 runner now marks dot-directories hidden on Windows before extraction (`hide_dot_dirs` in `harness/codeql_run.py`); with
-that, every compared repo is identical. `merge` reports a `file_total`-only difference separately, since YAML files carry
-no functions or parameters. Repos that fail to check out on Windows (path length or reserved names) go to
+that, 280 of the 284 repos analysed on both Linux and Windows give identical values. Two differ in `file_total` only,
+which `merge` reports separately, since YAML files carry no functions or parameters. Four differ in `trans_total` only:
+with the same files, functions and parameters, Windows finds fewer transition functions (pmndrs/maath 6 vs 13,
+solid-primitives 132 vs 137, hookstate 18 vs 20, volar 84 vs 92). The cause is not known yet, so Windows values of
+`trans_total` and `trans_tc` should be read as a lower bound. Repos that fail to check out on Windows (path length or reserved names) go to
 `results/retry_on_linux.txt`.
+
+**Run.** The laptop (Windows) worked from the front and the server (Linux) from the back, from 2026-11-21 11:08 to
+2026-11-22 15:45 CET, then both were stopped by hand. The laptop was idle for about 7 hours in between (a closed console
+window and a low system-drive guard), so its share is smaller than planned. Result: 3,685 repos attempted, 3,555 ok;
+the 6 repos that failed to check out on Windows were rerun on Linux (5 ok). Repos in flight at the stop were not recorded;
+one of them falls inside the laptop's range [0, 2389].
 
 **Record.** Each line of `results/codeql_v2_<host>.jsonl` holds the repo, its order index and batch, the commit and its
 date, per-step timings, the three query results, the artifact's CSV row, and provenance: host, end, CodeQL version,

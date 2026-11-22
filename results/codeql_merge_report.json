@@ -1,0 +1,175 @@
+{
+ "runs": {
+  "codeql.jsonl": 300,
+  "codeql_v2_laptop.jsonl": 2389,
+  "codeql_v2_server-retry.jsonl": 6,
+  "codeql_v2_server.jsonl": 1296
+ },
+ "repos": 3685,
+ "n_order": 9935,
+ "ok": 3555,
+ "with_entry_query": 3554,
+ "equivalence": {
+  "pairs": 284,
+  "identical": 280,
+  "differing": [
+   {
+    "repo": "pmndrs/maath",
+    "hosts": [
+     "server-night",
+     "laptop"
+    ],
+    "diff": {
+     "paper": {
+      "trans_total": [
+       13,
+       6
+      ]
+     },
+     "ext": {
+      "trans_total": [
+       13,
+       6
+      ]
+     }
+    }
+   },
+   {
+    "repo": "solidjs-community/solid-primitives",
+    "hosts": [
+     "server-night",
+     "laptop"
+    ],
+    "diff": {
+     "paper": {
+      "trans_total": [
+       137,
+       132
+      ]
+     },
+     "ext": {
+      "trans_total": [
+       137,
+       132
+      ]
+     }
+    }
+   },
+   {
+    "repo": "avkonst/hookstate",
+    "hosts": [
+     "server-night",
+     "laptop"
+    ],
+    "diff": {
+     "paper": {
+      "trans_total": [
+       20,
+       18
+      ]
+     },
+     "ext": {
+      "trans_total": [
+       20,
+       18
+      ]
+     }
+    }
+   },
+   {
+    "repo": "johnsoncodehk/volar",
+    "hosts": [
+     "server-night",
+     "laptop"
+    ],
+    "diff": {
+     "paper": {
+      "trans_total": [
+       92,
+       84
+      ]
+     },
+     "ext": {
+      "trans_total": [
+       92,
+       84
+      ]
+     }
+    }
+   }
+  ],
+  "file_total_only": [
+   {
+    "repo": "rohit-gohri/redocusaurus",
+    "hosts": [
+     "server-night",
+     "laptop"
+    ],
+    "diff": {
+     "file_total": [
+      62,
+      63
+     ]
+    }
+   },
+   {
+    "repo": "jycouet/kitql",
+    "hosts": [
+     "server-night",
+     "laptop"
+    ],
+    "diff": {
+     "file_total": [
+      188,
+      189
+     ]
+    }
+   }
+  ]
+ },
+ "contiguity": {
+  "codeql.jsonl": {
+   "end": "sample",
+   "covered": 300,
+   "range": [
+    0,
+    299
+   ],
+   "gaps": [],
+   "n_gaps": 0
+  },
+  "codeql_v2_laptop.jsonl": {
+   "end": "front",
+   "covered": 2389,
+   "range": [
+    0,
+    2389
+   ],
+   "gaps": [],
+   "n_gaps": 0,
+   "in_flight": 1
+  },
+  "codeql_v2_server-retry.jsonl": {
+   "end": "retry",
+   "covered": 6,
+   "range": [
+    428,
+    1813
+   ],
+   "gaps": [],
+   "n_gaps": 0
+  },
+  "codeql_v2_server.jsonl": {
+   "end": "back",
+   "covered": 1296,
+   "range": [
+    8639,
+    9934
+   ],
+   "gaps": [],
+   "n_gaps": 0,
+   "in_flight": 0
+  }
+ },
+ "retry_on_linux": 0
+}
