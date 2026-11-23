@@ -27,6 +27,13 @@ jobs:
         run: |
           python tcprobe.py report --out summary-ci.md
           python tcprobe.py dashboard --out dashboard-ci.html
+      - name: rebuild the paper's tables and figures from the shipped results
+        if: matrix.os == 'ubuntu-latest'
+        run: |
+          python paper/build_tables.py
+          git diff --exit-code paper/out/tables.json paper/out/tables.md
+          python -m pip install -r paper/requirements.txt
+          python paper/build_figures.py
       - uses: actions/upload-artifact@v4
         if: matrix.os == 'ubuntu-latest'
         with:
@@ -34,6 +41,7 @@ jobs:
           path: |
             dashboard-ci.html
             summary-ci.md
+            paper/out/
 
   matrix:
     name: workload A (core matrix)
