@@ -1,0 +1,478 @@
+{
+ "matrix": {
+  "title": "Countermeasure matrix (workload A)",
+  "head": [
+   "Defense",
+   "Kind",
+   "Listing 1 TS",
+   "Listing 1 Py",
+   "__proto__ path",
+   "Nest @Body",
+   "Nest @Query",
+   "FastAPI body",
+   "Traversal TS",
+   "Traversal Py"
+  ],
+  "rows": [
+   [
+    "none (no defense)",
+    "runtime",
+    "P",
+    "X",
+    "P",
+    "X",
+    "X",
+    "",
+    "P",
+    "P"
+   ],
+   [
+    "zod 4",
+    "runtime",
+    "R",
+    "",
+    "R",
+    "",
+    "",
+    "",
+    "R",
+    ""
+   ],
+   [
+    "immer 8.0.1 (real)",
+    "runtime",
+    "",
+    "",
+    "P",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "immer current (real)",
+    "runtime",
+    "",
+    "",
+    "R",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "ValidationPipe default",
+    "runtime",
+    "",
+    "",
+    "",
+    "X",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "ValidationPipe transform:true",
+    "runtime",
+    "",
+    "",
+    "",
+    "X*",
+    "C",
+    "",
+    "",
+    ""
+   ],
+   [
+    "DTO + @IsString()",
+    "runtime",
+    "",
+    "",
+    "",
+    "R",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "FastAPI Body(embed) str",
+    "runtime",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "R",
+    "",
+    ""
+   ],
+   [
+    "pydantic validate_call",
+    "runtime",
+    "",
+    "R",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "R"
+   ],
+   [
+    "beartype",
+    "runtime",
+    "",
+    "R",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "R"
+   ],
+   [
+    "typeguard",
+    "runtime",
+    "",
+    "R",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "R"
+   ],
+   [
+    "tsc --strict",
+    "static",
+    "P",
+    "",
+    "",
+    "P",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "tsc + ts-reset (JSON.parse: unknown)",
+    "static",
+    "S",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "typescript-eslint no-unsafe-*",
+    "static",
+    "S",
+    "",
+    "",
+    "P",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "mypy --strict",
+    "static",
+    "",
+    "P",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "mypy --strict --disallow-any-expr",
+    "static",
+    "",
+    "S",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   [
+    "pyright 1.1.414 strict",
+    "static",
+    "",
+    "P",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ]
+  ],
+  "note": "31 cells, 0 invalid. S rejected statically, R rejected at runtime, C coerced, P passed (attack works), X passed and crashed (HTTP 500 or TypeError). * differs from the prediction. Empty: not applicable. Versions: typescript 6.0.3, eslint 10.15.0, typescript-eslint 8.73.0, @total-typescript/ts-reset 0.6.1, zod 4.6.7, immer 11.2.10, immer-8 8.0.1, @nestjs/common 12.6.0, @nestjs/core 12.6.0, @nestjs/platform-express 12.6.0, class-validator 0.15.1, class-transformer 0.5.1, reflect-metadata 0.2.2, rxjs 7.8.2, mypy 2.4.1, pydantic 2.14.4, pydantic-core 2.50.5, beartype 0.23.1, typeguard 4.6.1, fastapi 0.165.0, starlette 1.10.0, pyright 1.1.414; Node v22.23.5, Python 3.12.16.",
+  "source": "results/matrix.jsonl"
+ },
+ "sweep": {
+  "title": "Version sweep (workload B)",
+  "head": [
+   "Package",
+   "Cell",
+   "Versions",
+   "Outcome by version range"
+  ],
+  "rows": [
+   [
+    "beartype",
+    "R4",
+    "23",
+    "0.1.1-0.23.1 R"
+   ],
+   [
+    "beartype",
+    "R5",
+    "23",
+    "0.1.1-0.23.1 R"
+   ],
+   [
+    "class-validator",
+    "dto",
+    "7",
+    "0.9.1-0.15.1 R"
+   ],
+   [
+    "fastapi",
+    "body_str",
+    "165",
+    "0.1.19-0.8.0 inc; 0.9.1-0.165.0 R"
+   ],
+   [
+    "immer",
+    "array_path",
+    "166",
+    "1.0.0-6.0.9 NA; 7.0.0-7.0.12 P; 7.0.13 NA; 7.0.14-9.0.3 P; 9.0.4 NA; 9.0.5 P; 9.0.6-11.2.10 R"
+   ],
+   [
+    "immer",
+    "string_path",
+    "166",
+    "1.0.0-6.0.9 NA; 7.0.0-7.0.12 P; 7.0.13 NA; 7.0.14-8.0.0 P; 8.0.1-9.0.3 R; 9.0.4 NA; 9.0.5-11.2.10 R"
+   ],
+   [
+    "mypy",
+    "any_expr",
+    "47",
+    "0.800-2.4.1 S"
+   ],
+   [
+    "mypy",
+    "strict",
+    "47",
+    "0.800-2.4.1 P"
+   ],
+   [
+    "nest",
+    "dto",
+    "52",
+    "5.0.1-12.6.0 R"
+   ],
+   [
+    "nest",
+    "none",
+    "52",
+    "5.0.1-12.6.0 X"
+   ],
+   [
+    "nest",
+    "vp-default",
+    "52",
+    "5.0.1-12.6.0 X"
+   ],
+   [
+    "nest",
+    "vp-transform",
+    "52",
+    "5.0.1-12.6.0 X"
+   ],
+   [
+    "nest-query",
+    "query-none",
+    "52",
+    "5.0.1-12.6.0 X"
+   ],
+   [
+    "nest-query",
+    "query-vp-transform",
+    "52",
+    "5.0.1-10.3.10 X; 10.4.22-12.6.0 C"
+   ],
+   [
+    "nest-query-bisect",
+    "query-vp-transform",
+    "34",
+    "10.3.0-10.4.11 X; 10.4.12-10.4.22 C"
+   ],
+   [
+    "pydantic",
+    "R4",
+    "26",
+    "1.0-1.4 NA; 1.5.1-2.14.4 R"
+   ],
+   [
+    "pydantic",
+    "R5",
+    "26",
+    "1.0-1.4 NA; 1.5.1-2.14.4 R"
+   ],
+   [
+    "ts-eslint",
+    "eslint_unsafe",
+    "212",
+    "4.0.1-8.73.0 S"
+   ],
+   [
+    "typeguard",
+    "R4",
+    "22",
+    "2.0.2-4.6.1 R"
+   ],
+   [
+    "typeguard",
+    "R5",
+    "22",
+    "2.0.2-4.6.1 R"
+   ],
+   [
+    "typescript",
+    "ts_reset",
+    "32",
+    "3.0.3-3.1.8 NA; 3.2.4-7.0.2 S"
+   ],
+   [
+    "typescript",
+    "tsc_strict",
+    "32",
+    "3.0.3-7.0.2 P"
+   ],
+   [
+    "zod",
+    "R1",
+    "33",
+    "3.0.2-4.6.7 R"
+   ],
+   [
+    "zod",
+    "R2",
+    "33",
+    "3.0.2-4.6.7 R"
+   ],
+   [
+    "zod",
+    "R5",
+    "33",
+    "3.0.2-4.6.7 R"
+   ]
+  ],
+  "note": "871 installs (incompatible 8, ok 863). Ranges are contiguous runs of one outcome in version order. NA: feature absent or the PoC had no effect for an unrelated reason; inc: does not install or import.",
+  "source": "results/sweep.jsonl"
+ },
+ "rates": {
+  "title": "Type-check rates re-measured (workload C)",
+  "head": [
+   "Population",
+   "Paper definition",
+   "+ schema validators",
+   "+ validated entry points"
+  ],
+  "rows": [
+   [
+    "annotated parameters",
+    "1.88% (50,993/2,711,414)",
+    "1.90% (51,462/2,711,414)",
+    "1.91% (51,811/2,711,414)"
+   ],
+   [
+    "unannotated parameters",
+    "2.21% (87,752/3,969,854)",
+    "2.22% (87,997/3,969,854)",
+    "2.22% (88,001/3,969,854)"
+   ],
+   [
+    "annotated primitive parameters",
+    "0.58% (4,666/800,839)",
+    "0.59% (4,708/800,839)",
+    "0.59% (4,744/800,839)"
+   ],
+   [
+    "RFS functions",
+    "6.39% (101/1,581)",
+    "6.39% (101/1,581)",
+    "n/a"
+   ],
+   [
+    "transition functions",
+    "7.56% (6,532/86,415)",
+    "7.59% (6,557/86,415)",
+    "n/a"
+   ]
+  ],
+  "note": "3,554 repos with all three queries, artifact query unchanged. Per-project mean for annotated parameters: 2.41% (paper definition) vs 2.43% (with validators).",
+  "source": "results/codeql_merged.jsonl"
+ },
+ "scope": {
+  "title": "Re-measurement scope and NestJS entry points (workload C)",
+  "head": [
+   "Measure",
+   "Value"
+  ],
+  "rows": [
+   [
+    "Repos attempted / analysed",
+    "3,685 / 3,555 of 9,935 eligible"
+   ],
+   [
+    "Not analysed",
+    "clone_failed 55, db_failed 34, db_timeout 12, no_commit_before_cutoff 28, query_entry_failed 1"
+   ],
+   [
+    "Replication, par_total",
+    "exact 1,956/3,555, within 15% 2,919"
+   ],
+   [
+    "Repos calling a listed validator",
+    "289 (3,070 calls)"
+   ],
+   [
+    "Nest repos with @Body/@Query/@Param",
+    "67 (2,383 parameters)"
+   ],
+   [
+    "Primitive-annotated Nest parameters",
+    "922 in 50 repos, 0 with a type check"
+   ],
+   [
+    "Of those repos without a ValidationPipe",
+    "19"
+   ],
+   [
+    "DTO parameters (with class-validator rules)",
+    "504 (308)"
+   ],
+   [
+    "Host equivalence (Linux vs Windows)",
+    "280/284 identical"
+   ]
+  ],
+  "note": "CodeQL 2.16.2; each repo at its last commit before 2024-06-03 (the artifact's TS date).",
+  "source": "results/codeql_merged.jsonl, results/codeql_merge_report.json"
+ }
+}

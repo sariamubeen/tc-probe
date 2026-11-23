@@ -4,3 +4,4 @@
 # Stored byte for byte: its sha256 is recorded in every C result (provenance.runner), and the
 # runs used this exact file, which has CRLF line endings.
 harness/codeql_run.py -text
+*.pdf binary
