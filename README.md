@@ -36,6 +36,30 @@ Security Seminar, WiSe 2026/27). It starts from Troppmann, Fass and Staicu, "Typ
 - The unchanged artifact query on dated checkouts gives the artifact's exact `par_total` for 1,956 repos and is within
   15% for 2,919. Full tables are in `results/summary.md`; `python tcprobe.py dashboard` draws them.
 
+## Results used in the paper
+
+The paper cites release `v1.0.0`. Every probe table and figure in it is rebuilt from `results/` by the scripts in
+`paper/`. Their output is committed in `paper/out/`, and a unit test fails if it falls out of date.
+
+| In the paper | Data | Built by |
+|---|---|---|
+| Table II, type-check rates re-measured | `results/codeql_merged.jsonl` | `paper/build_tables.py` |
+| Table III, countermeasure matrix | `results/matrix.jsonl` | `paper/build_tables.py` |
+| Table A2, version sweep | `results/sweep.jsonl` | `paper/build_tables.py` |
+| Table A3, scope of the re-measurement | `results/codeql_merged.jsonl`, `results/codeql_merge_report.json` | `paper/build_tables.py` |
+| Fig. 1, boundary model | the matrix cells named in it | `paper/build_figures.py` |
+| Fig. 2, version sweep | `results/sweep.jsonl` | `paper/build_figures.py` |
+| Fig. A1, replication of `par_total` | `results/codeql_merged.jsonl` | `paper/build_figures.py` |
+| Fig. A2, per-repo check rates | `results/codeql_merged.jsonl` | `paper/build_figures.py` |
+
+```sh
+git clone --branch v1.0.0 https://github.com/sariamubeen/tc-probe.git && cd tc-probe
+python paper/build_tables.py                                                                # standard library only
+uv run --no-project --with-requirements paper/requirements.txt python paper/build_figures.py  # matplotlib, pinned
+```
+
+What every results file holds is in [results/README.md](results/README.md).
+
 ## Quick start
 
 Requirements: Python 3.10 or newer for the CLI, git, Node 22 LTS, and bun or npm. B also needs uv.
@@ -102,8 +126,9 @@ cases/ts, cases/py  attack cases R1 to R5 and their static-analysis inputs
 codeql/           our two queries, the shared validator library, fixtures with expected counts
 server/           Linux scripts: setup without root, tmux runs with OOM protection, status
 windows/          restart loop for a long C run under Task Scheduler
-tests/            unit tests for classification, merging, ordering and rendering
-results/          the records behind the paper
+tests/            unit tests for classification, merging, ordering, rendering and the paper outputs
+results/          the records behind the paper (results/README.md describes each file)
+paper/            scripts that rebuild the paper's probe tables and figures; output in paper/out/
 ```
 
 ## License
