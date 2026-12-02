@@ -6,17 +6,17 @@ that `report`, `dashboard` and `paper/build_*.py` share. Paths are scrubbed (`py
 
 | File | Workload | What it holds | Used in the paper |
 |---|---|---|---|
-| `matrix.jsonl` | A | First line: `kind: env` with every pinned version. Then one record per cell, 31 in all. | Table III (matrix) |
+| `matrix.jsonl` | A | First line: `kind: env` with every pinned version. Then one record per cell, 31 in all. | countermeasure matrix table |
 | `matrix.md` | A | The same cells as a table, written by `matrix`. | |
-| `sweep.jsonl` | B | One record per install, 871 in all. | Fig. 2, Table A2 |
+| `sweep.jsonl` | B | One record per install, 871 in all. | version sweep figure and appendix table |
 | `sweep_versions.json` | B | The release list the sweep drew from, per package. | |
 | `codeql_sample.json` | C | The first 300-repo sample (seed 20261121, cutoff 2024-06-03). | |
-| `codeql_order.json` | C | The full randomized order of the artifact's 9,935 eligible TypeScript repos. Batch 1 is the 300-repo sample (seed 20261121); the rest are shuffled with seed 20261122. Hosts work through this order from opposite ends. | Table A3 (n eligible) |
+| `codeql_order.json` | C | The full randomized order of the artifact's 9,935 eligible TypeScript repos. Batch 1 is the 300-repo sample (seed 20261121); the rest are shuffled with seed 20261122. Hosts work through this order from opposite ends. | scope appendix table (n eligible) |
 | `codeql.jsonl` | C | The first night run: 300 repos, schema 1 (paper and validator queries, no entry query), host `server-night`. The merge prefers schema 2 records of the same repo. | via the merge |
 | `codeql_v2_laptop.jsonl`, `codeql_v2_server.jsonl` | C | Schema 2 records from the two hosts: 2,389 and 1,296. | via the merge |
 | `codeql_v2_server-retry.jsonl` | C | 6 repos that failed to check out on Windows, rerun on Linux. | via the merge |
-| `codeql_merged.jsonl` | C | One record per repo after the merge: 3,685 attempted, 3,555 ok. | Table II, Fig. A1, Fig. A2, Table A3 |
-| `codeql_merge_report.json` | C | The merge's checks: runs, contiguity of each host's range, host equivalence (Linux vs Windows on repos analysed by both), gaps, the retry list size. | Table A3 (equivalence) |
+| `codeql_merged.jsonl` | C | One record per repo after the merge: 3,685 attempted, 3,555 ok. | rates table, replication and check-rate figures, scope appendix table |
+| `codeql_merge_report.json` | C | The merge's checks: runs, contiguity of each host's range, host equivalence (Linux vs Windows on repos analysed by both), gaps, the retry list size. | scope appendix table (equivalence) |
 | `codeql_gate.json` | C | The fixture gate the runner passed before the run: our queries against hand-counted fixtures. | |
 | `retry_on_linux.txt` | C | Repos still waiting for a Linux retry. Empty: none left. | |
 | `summary.md` | all | Everything above as tables (`python tcprobe.py report`). | |

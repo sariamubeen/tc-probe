@@ -63,7 +63,7 @@ def canvas(w: float, h: float):
     return fig, ax
 
 
-# ---------------------------------------------------------------- Fig. 1, boundary model
+# ---------------------------------------------------------------- boundary model figure
 
 def box(ax, x, y, w, h, title, lines, fill=BOX, edge=MUTED, dashed=False):
     ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0,rounding_size=0.05", fc=fill, ec=edge,
@@ -114,7 +114,7 @@ def fig_boundaries() -> None:
     save(fig, "fig_boundaries")
 
 
-# ---------------------------------------------------------------- Fig. 2, version sweep
+# ---------------------------------------------------------------- version sweep figure
 
 SWEEP_ROWS = [  # (group, family, cell, label, {version at a change point: label})
     ("immer", "immer", "string_path", "immer: string path (CVE-2020-28477 PoC)", {"7.0.0": "7.0.0", "8.0.1": "8.0.1"}),

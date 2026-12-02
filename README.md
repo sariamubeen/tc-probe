@@ -43,14 +43,14 @@ The paper cites release `v1.0.0`. Every probe table and figure in it is rebuilt 
 
 | In the paper | Data | Built by |
 |---|---|---|
-| Table II, type-check rates re-measured | `results/codeql_merged.jsonl` | `paper/build_tables.py` |
-| Table III, countermeasure matrix | `results/matrix.jsonl` | `paper/build_tables.py` |
-| Table A2, version sweep | `results/sweep.jsonl` | `paper/build_tables.py` |
-| Table A3, scope of the re-measurement | `results/codeql_merged.jsonl`, `results/codeql_merge_report.json` | `paper/build_tables.py` |
-| Fig. 1, boundary model | the matrix cells named in it | `paper/build_figures.py` |
-| Fig. 2, version sweep | `results/sweep.jsonl` | `paper/build_figures.py` |
-| Fig. A1, replication of `par_total` | `results/codeql_merged.jsonl` | `paper/build_figures.py` |
-| Fig. A2, per-repo check rates | `results/codeql_merged.jsonl` | `paper/build_figures.py` |
+| Table: type-check rates re-measured | `results/codeql_merged.jsonl` | `paper/build_tables.py` |
+| Table: countermeasure matrix | `results/matrix.jsonl` | `paper/build_tables.py` |
+| Appendix table: version sweep | `results/sweep.jsonl` | `paper/build_tables.py` |
+| Appendix table: scope of the re-measurement | `results/codeql_merged.jsonl`, `results/codeql_merge_report.json` | `paper/build_tables.py` |
+| Figure: boundary model | the matrix cells named in it | `paper/build_figures.py` |
+| Figure: version sweep | `results/sweep.jsonl` | `paper/build_figures.py` |
+| Figure: replication of `par_total` | `results/codeql_merged.jsonl` | `paper/build_figures.py` |
+| Figure: per-repo check rates | `results/codeql_merged.jsonl` | `paper/build_figures.py` |
 
 ```sh
 git clone --branch v1.0.0 https://github.com/sariamubeen/tc-probe.git && cd tc-probe
